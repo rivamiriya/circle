@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Круг в круге</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #222;
+            display: grid;
+            place-items: center;
+        }
+
+        .circle {
+            grid-area: 1 / 1;
+            border-radius: 50%;
+        }
+
+        .c1 {
+            width: .75vmin;
+            height: .75vmin;
+            background: #f05;
+            z-index: 10;
+        }
+
+        .c2 {
+            width: 25vmin;
+            height: 25vmin;
+            background: #222;
+            animation: pulse-inner 11s cubic-bezier(0.1, 0.9, 0.8, 0.95) infinite;
+        }
+
+        .c3 {
+            width: 27vmin;
+            height: 27vmin;
+            background: #0cf;
+            animation-name: pulse-inner color;
+            animation: pulse-inner 11s cubic-bezier(0.1, 0.9, 0.8, 0.95) infinite,
+                color 11s linear infinite;
+        }
+
+        .c4 {
+            width: 44vmin;
+            height: 44vmin;
+            background: #222;
+            animation-name: pulse-outer;
+            animation: pulse-outer 11s cubic-bezier(0.1, 0.9, 0.8, 0.95) infinite;
+        }
+
+        .c5 {
+            width: 46vmin;
+            height: 46vmin;
+            background: #0cf;
+            animation: pulse-outer 11s cubic-bezier(0.1, 0.9, 0.8, 0.95) infinite,
+                color 11s linear infinite;
+        }
+
+        @keyframes color {
+
+            0%,
+            100% {
+                background: #0cf;
+            }
+
+            40% {
+                background: #f0f;
+            }
+
+        }
+
+        @keyframes pulse-inner {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            40% {
+                transform: scale(0.45);
+            }
+        }
+
+        @keyframes pulse-outer {
+
+            0%,
+            100% {
+                transform: scale(0.62);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="circle c5"></div>
+    <div class="circle c4"></div>
+    <div class="circle c3"></div>
+    <div class="circle c2"></div>
+    <div class="circle c1"></div>
+</body>
+
+</html>

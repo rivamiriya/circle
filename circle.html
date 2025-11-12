@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пульсирующий круг</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #222; /* тёмно-серый фон */
+        }
+
+        .circle {
+            width: 50vmin;   /* диаметр = 50% от меньшей стороны экрана */
+            height: 50vmin;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 50%, green, orange, green);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(0.8);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="circle"></div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Круг в круге</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #222;
+            display: grid;
+            place-items: center;
+        }
+
+        .circle {
+            grid-area: 1 / 1;
+            border-radius: 50%;
+        }
+
+        .c1 {
+            width: 1vmin;
+            height: 1vmin;
+            background: #ff0;
+        }
+
+        .c2 {
+            width: 26vmin;
+            height: 26vmin;
+            background: radial-gradient(circle,
+                    transparent 65%,
+                    #f0f 65.5%,
+                    #f0f 65.5% 100%);
+            animation: pulse 7s cubic-bezier(0.1, 0.9, 0.8, 0.95) infinite;
+        }
+
+        .c3 {
+            width: 45vmin;
+            height: 45vmin;
+            background: radial-gradient(circle,
+                    transparent 65%,
+                    #0cf 65.5%,
+                    #0cf 65.5% 100%);
+            animation: pulse 11s cubic-bezier(0.1, 0.9, 0.8, 0.95) infinite;
+        }
+
+        .c4 {
+            width: 75vmin;
+            height: 75vmin;
+            background: radial-gradient(circle,
+                    transparent 65%,
+                    #0cf 65.25%,
+                    #0cf 65.25% 100%);
+            animation: pulse 13s cubic-bezier(0.1, 0.9, 0.8, 0.95) infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(0.65);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+    <div class="circle c4"></div>
+</body>
+
+</html>

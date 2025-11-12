@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Круг в круге</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #222;
+        }
+
+        .circle {
+            width: 70vmin;
+            height: 70vmin;
+            border-radius: 50%;
+            background: radial-gradient(
+                    circle,
+                    #00ccff 1%,
+                    transparent 1.25%,
+                    transparent 1.25% 65%,
+                    #00ccff 65.25%,
+                    #00ccff 65.25% 100%
+            );
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(0.55);
+                opacity: 0.8;
+            }
+            40% {
+                transform: scale(1.0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="circle"></div>
+</body>
+</html>
